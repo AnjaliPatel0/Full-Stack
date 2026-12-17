@@ -1,19 +1,17 @@
-const {ImageKit} = require("@imagekit/nodejs")
+const ImageKit = require("@imagekit/nodejs")
 
 const imagekit = new ImageKit({
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
+    privateKey : process.env.IMAGEKIT_PRIVATE_KEY,
 })
 
 
-async function uploadfile(buffer) {
-
-    const result = await imagekit.files.upload({
+async function uploadFile(buffer) {
+     const result = await imagekit.files.upload({
         file: buffer.toString("base64"),
         fileName: "image.jpg"
-    })
+     })
 
-    return result
-    
+     return result;
 }
 
-module.exports = uploadfile
+module.exports = uploadFile;

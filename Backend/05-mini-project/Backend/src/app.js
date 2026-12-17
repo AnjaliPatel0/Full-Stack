@@ -1,31 +1,36 @@
-const express = require("express")
-const multer = require('multer')
-const uploadfile = require("./services/storage.service")
+
+const express = require('express')
+const multer = require('multer'); // install multer = to read file
+const uploadFile = require("./services/storage.service");
+const { config } = require("dotenv");
 const postModel = require("./models/post.model")
+const cors = require("cors")
 
 const app = express()
+app.use(cors())
 app.use(express.json())
 
-const upload = multer({ storage: multer.memoryStorage()})
+const upload = multer({ storage : multer.memoryStorage() })
 
-app.post('/create-post', upload.single("image"), async(req,res) => {
-    console.log(req.body)
+app.post('/create-post',  upload.single("image"), async (req,res) => {
+    console.log(req.body);
     console.log(req.file)
 
-    const result = await uploadfile(req.file.buffer)
+    const result = await uploadFile(req.file.buffer) 
     
     const post = await postModel.create({
         image: result.url,
         caption: req.body.caption
     })
 
-    return  res.status(201).json({
-        message: "Post created successfully",
+    return res.status(201).json({
+        message:"Post created successfully",
         post
     })
 })
 
-app.get("/create-post", async (req,res) => {
+app.get('/posts', async (req,res) => {
+
     const posts = await postModel.find()
 
     return res.status(200).json({
@@ -33,4 +38,4 @@ app.get("/create-post", async (req,res) => {
         posts
     })
 })
-module.exports= app
+module.exports= app;
